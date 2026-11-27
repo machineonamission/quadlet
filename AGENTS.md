@@ -33,7 +33,11 @@ Podman quadlet definitions for the always-on Fedora server and the kitchen Raspb
   | language=en              | "I'm not sure." | "I'm not sure." | ok              |
   | language=en + prompt     | echoes prompt   | echoes prompt   | names fixed     |
   | prompt, no language      | ""              | ""              | names fixed     |
-  So HA sends prompt and NO language (local patch, see home-assistant-server/AGENTS.md).
+  So the prompt must go with NO language. That is done by `smarthome/wyoming-openai`
+  (Wyoming proxy, :10300, for HA's core `wyoming` integration): `STT_PROMPT` = vocabulary list,
+  `STT_EXTRA_BODY={"languages":["en"]}` makes the proxy drop HA's `language=en`, and vLLM ignores
+  `languages`. Verified over Wyoming: speech ok in 0.9 s, silence/noise "". It replaces the
+  locally patched local_openai_stt custom component (see home-assistant-server/AGENTS.md).
   GPU is a GTX 1650 (sm_75, 3.64 GiB usable, shared with Kokoro). vLLM 0.34 gotchas on it:
   no fp8 KV cache (needs SM89), no bf16 (runs fp16), and its extensible KV cache bootloops
   ("No available memory for the cache blocks") → `--no-enable-extensible-kv-cache`.

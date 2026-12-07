@@ -18,6 +18,15 @@ Podman quadlet definitions for the always-on Fedora server and the kitchen Raspb
 ## Gotchas
 - quadlet-sync **flattens** the repo: every file under `quadlet/` (or `rpi_quadlet/`) lands
   directly in `/etc/containers/systemd/`, so non-unit files need globally unique names.
+- **net.pod + adguard carry `[Service]` cgroup-priority keys** (CPUWeight/IOWeight 10000,
+  adguard also Nice=-19, MemoryLow, OOMScoreAdjust) — the LAN's DNS/WireGuard/nginx must beat
+  smarthome workloads (ollama/vllm/HA, default weight 100) under contention. Don't drop them.
+  Host side is tuned too: `tuned` profile `network-latency` (performance governor) and melody's
+  rootless `podman-auto-update.timer` is masked (broken on CoreOS, spams failures).
+- AdGuard (server-side config, NOT in this repo — `/srv/volumes/net/adguard/conf/AdGuardHome.yaml`):
+  DoT-only upstreams (DoH entries removed: same CF backend, cold-TLS handshakes caused p90 tails;
+  querylog interval 1d with JSON log — v1.0.2 has no sqlite option; cache_ttl_min 30 (seconds,
+  bare int — a "30s" string makes AGH refuse to boot!). ghcr auth lives in `/etc/containers/auth.json`.
 - **LVA sitecustomize shim** (`*/smarthome/lva/lva_sitecustomize.py`, mounted as
   `/app/patches/sitecustomize.py` with `PYTHONPATH=/app/patches`, identical in both dirs).
   HA 2026.12 (core #190096) multiplies satellite audio by `audio_settings.volume_multiplier`.

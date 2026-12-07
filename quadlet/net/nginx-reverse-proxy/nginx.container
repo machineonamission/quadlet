@@ -9,3 +9,11 @@ Volume=nginx-le.volume:/etc/letsencrypt:z
 
 [Service]
 Restart=always
+# Same LAN-critical-path treatment as adguard: max cgroup weight (net.pod
+# is host-network, so this box terminates TLS for every *.melhome.me
+# request), -19 nice, memory protected from reclaim, last resort for OOM.
+CPUWeight=10000
+IOWeight=10000
+Nice=-19
+MemoryLow=128M
+OOMScoreAdjust=-900

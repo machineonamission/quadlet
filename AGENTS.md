@@ -18,11 +18,18 @@ Podman quadlet definitions for the always-on Fedora server and the kitchen Raspb
 ## Gotchas
 - quadlet-sync **flattens** the repo: every file under `quadlet/` (or `rpi_quadlet/`) lands
   directly in `/etc/containers/systemd/`, so non-unit files need globally unique names.
-- **net.pod + adguard carry `[Service]` cgroup-priority keys** (CPUWeight/IOWeight 10000,
-  adguard also Nice=-19, MemoryLow, OOMScoreAdjust) — the LAN's DNS/WireGuard/nginx must beat
+- **net.pod + adguard + nginx carry `[Service]` cgroup-priority keys** (CPUWeight/IOWeight 10000,
+  adguard+nginx also Nice=-19, MemoryLow, OOMScoreAdjust) — the LAN's DNS/WireGuard/nginx must beat
   smarthome workloads (ollama/vllm/HA, default weight 100) under contention. Don't drop them.
   Host side is tuned too: `tuned` profile `network-latency` (performance governor) and melody's
   rootless `podman-auto-update.timer` is masked (broken on CoreOS, spams failures).
+- NPM tuning lives in `/data/nginx/custom/` (host: `/srv/volumes/net/nginx/data/nginx/custom/`,
+  NOT in this repo): `events.conf` (worker_connections 4096 — NPM default is 512, the classic NPM
+  bottleneck — + multi_accept) and `http_top.conf` (keepalive_requests, open_file_cache). NPM's own
+  generated conf dirs must not be hand-edited; `custom/` is the supported slot.
+- quadlet-sync (rsync -av + daemon-reload) does NOT restart running containers — verified live:
+  touching a deployed unit + daemon-reload leaves containers alone. Unit changes take effect on the
+  next restart/reboot only.
 - AdGuard (server-side config, NOT in this repo — `/srv/volumes/net/adguard/conf/AdGuardHome.yaml`):
   DoT-only upstreams (DoH entries removed: same CF backend, cold-TLS handshakes caused p90 tails).
   Querylog interval 1d = max-performance setting (~25MB log; the 90d it once had = multi-GB JSON

@@ -25,8 +25,9 @@ Podman quadlet definitions for the always-on Fedora server and the kitchen Raspb
   rootless `podman-auto-update.timer` is masked (broken on CoreOS, spams failures).
 - AdGuard (server-side config, NOT in this repo — `/srv/volumes/net/adguard/conf/AdGuardHome.yaml`):
   DoT-only upstreams (DoH entries removed: same CF backend, cold-TLS handshakes caused p90 tails).
-  Querylog interval 7d = the sane default (90d = multi-GB JSON rewrites = DNS stalls; v1.0.2 has no
-  sqlite option, JSON is all it gets). cache_ttl_min is a bare int of seconds — a `30s` string
+  Querylog interval 1d = max-performance setting (~25MB log; the 90d it once had = multi-GB JSON
+  rewrites = DNS stalls; v1.0.2 has no sqlite option, JSON is all it gets). cache_ttl_min is a bare
+  int of seconds — a `30s` string
   makes AGH refuse to boot. ghcr auth lives in `/etc/containers/auth.json`.
 - **LVA sitecustomize shim** (`*/smarthome/lva/lva_sitecustomize.py`, mounted as
   `/app/patches/sitecustomize.py` with `PYTHONPATH=/app/patches`, identical in both dirs).

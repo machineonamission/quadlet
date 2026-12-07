@@ -6,3 +6,14 @@ Volume=adguard-workdir.volume:/opt/adguardhome/work:z
 Volume=adguard-config.volume:/opt/adguardhome/conf:z
 AutoUpdate=registry
 Pull=newer
+
+# LAN critical path: DNS answers for every device on the network.
+# Max CPU/IO weight (default 100), nice -19 so queries preempt batch
+# workloads (ollama/vllm/immich), memory protected from reclaim, and last
+# resort for the OOM killer.
+[Service]
+CPUWeight=10000
+IOWeight=10000
+Nice=-19
+MemoryLow=128M
+OOMScoreAdjust=-900

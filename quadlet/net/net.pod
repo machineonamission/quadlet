@@ -7,6 +7,11 @@ WantedBy=multi-user.target default.target
 
 [Service]
 Restart=always
+# net pod = DNS + WireGuard + nginx: the whole LAN's critical path.
+# Max cgroup CPU/IO weight so it wins all contention against the
+# smarthome/bots pods (ollama, vllm, immich, HA — default weight 100).
+CPUWeight=10000
+IOWeight=10000
 
 
 [Unit]

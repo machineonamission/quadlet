@@ -1,31 +1,34 @@
+[Unit]
+Description=Sendspin player (Music Assistant Local Audio)
+
 [Container]
 Ulimit=rtprio=90:90
 Ulimit=memlock=-1:-1
 AddCapability=NET_ADMIN
 AddCapability=NET_RAW
 AddCapability=SYS_NICE
-#AddDevice=/dev/bus/usb:/dev/bus/usb
 ContainerName=sendspin-client
-Environment=SENDSPIN_SERVER=auto
-Environment=TZ=America/Chicago
-Environment=WEB_PORT=8080
-Environment=CONFIG_DIR=/config
-Environment=AUDIO_UID=0
-Environment=AUDIO_GID=0
-AutoUpdate=registry
-Pull=newer
 Pod=smarthome.pod
 
-#AddDevice=/dev/snd
-
-
-Image=ghcr.io/machineonamission/sendspin-cli-docker:main
+# Music Assistant's official Local Audio add-on: the Sendspin player LVA's
+# Sendspin bridge talks to through its control socket (replaced the hand-rolled
+# machineonamission/sendspin-cli-docker fork, which has no control socket).
+# Config is all SENDSPIN_* env vars; see docs/docker/local-audio/.env.example in
+# OHF-Voice/linux-voice-assistant and the add-on's README.
+Image=ghcr.io/music-assistant/local-audio-addon:latest
+AutoUpdate=registry
+Pull=newer
 Label=com.centurylinklabs.watchtower.enable=true
 Network=host
-#PodmanArgs=--security-opt apparmor=unconfined --privileged
 SeccompProfile=unconfined
-#Volume=/run/user/1000/pulse:/run/user/1000/pulse
-#Volume=/run/user/1000/pipewire-0:/run/user/1000/pipewire-0
+
+# Identity, pairings and player state (the add-on's own data dir).
+Volume=sendspin-data.volume:/data
+# Control socket shared with the LVA container: the player creates control.sock
+# here (SENDSPIN_SOCKET_DIR default), LVA polls it. /run is tmpfs; the player
+# recreates the socket on every start. Both containers run as root, so the
+# 0600 root-owned socket is usable by LVA.
+Volume=/run/sendspin-cli/socket:/run/sendspin-cli/socket
 
 Volume=/run/dbus:/run/dbus:ro
 Volume=/var/run/dbus:/var/run/dbus:ro
@@ -33,11 +36,18 @@ Environment=DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
 
 SecurityLabelDisable=true
 GroupAdd=audio
+# The Pi's user-session PipeWire (the sound server LVA uses here too).
 Volume=/run/user/1000:/run/user/1000
 Environment=XDG_RUNTIME_DIR=/run/user/1000
 Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
 
-Exec=daemon --name "Kitchen Sendspin" --id sendspin-kitchen
+# --- player configuration ---
+Environment=SENDSPIN_SERVER=192.168.0.2:8927
+Environment=SENDSPIN_NAME=Kitchen Sendspin
+# Same posture as the old fork (which had no pairing): MA plays without pairing.
+Environment=SENDSPIN_ALLOW_UNPAIRED=true
+Environment=SENDSPIN_OUTPUT=pulse
+Environment=TZ=America/Chicago
 
 [Service]
 Restart=always

@@ -14,6 +14,9 @@ Pull=newer
 AddCapability=SYS_NICE
 SecurityLabelDisable=true
 GroupAdd=audio
+# Sendspin control socket, shared with the sendspin-client container (Local Audio
+# creates control.sock there; LVA's bridge, on by default, ducks/controls it).
+Volume=/run/sendspin-cli/socket:/run/sendspin-cli/socket
 # the :U flag makes the stupid post-start one-shot container redundant. podman my beloved
 Volume=wakeword_data.volume:/app/local:z
 Volume=lva-configuration.volume:/app/configuration:z

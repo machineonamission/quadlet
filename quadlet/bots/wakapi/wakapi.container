@@ -2,8 +2,8 @@
 Description=Wakapi - self-hosted WakaTime-compatible coding time stats
 
 [Container]
-# Not in bots.pod: podman only allows PublishPort on the pod's infra
-# container, and bots.pod declares none. Runs standalone like quadlet-sync.
+# Standalone, not in bots.pod (podman only allows PublishPort on the pod's
+# infra container, and bots.pod declares none).
 ContainerName=wakapi
 Image=ghcr.io/muety/wakapi:latest
 AutoUpdate=registry
@@ -13,9 +13,9 @@ Timezone=America/Chicago
 # SQLite database lands here (wakapi_db.db)
 Volume=wakapi-data.volume:/data:z
 
-# bots.pod is on the default podman network, so publish the port for
-# nginx (host-network) to reverse-proxy https://wakapi.melhome.me -> :3000
-PublishPort=3000:3000
+# Randomish free host port; NPM reverse-proxies
+# https://wakapi.melhome.me -> :37788. (Host :3000 is NPM's own node API.)
+PublishPort=37788:3000
 
 Environment=ENVIRONMENT=production
 Environment=WAKAPI_PUBLIC_URL=https://wakapi.melhome.me

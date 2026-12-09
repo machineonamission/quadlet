@@ -1,0 +1,32 @@
+[Unit]
+Description=Wakapi - self-hosted WakaTime-compatible coding time stats
+
+[Container]
+Pod=bots.pod
+ContainerName=wakapi
+Image=ghcr.io/muety/wakapi:latest
+AutoUpdate=registry
+Pull=newer
+Timezone=America/Chicago
+
+# SQLite database lands here (wakapi_db.db)
+Volume=wakapi-data.volume:/data:z
+
+# bots.pod is on the default podman network, so publish the port for
+# nginx (host-network) to reverse-proxy https://wakapi.melhome.me -> :3000
+PublishPort=3000:3000
+
+Environment=ENVIRONMENT=production
+Environment=WAKAPI_PUBLIC_URL=https://wakapi.melhome.me
+Environment=WAKAPI_INSECURE_COOKIES=false
+# WAKAPI_ALLOW_SIGNUP=false   # set after creating your account
+# WAKAPI_TRUST_REVERSE_PROXY_IPS is needed if you want the proxy's
+# X-Forwarded-For honored for per-client IP geolocation.
+
+# WAKAPI_PASSWORD_SALT=<random 32+ chars> lives in
+# /srv/volumes/quadlet/wakapi.env (quadlet-sync persist dir, not in git).
+# Without a stable salt, password hashing changes on every restart.
+EnvironmentFile=wakapi.env
+
+[Service]
+Restart=always

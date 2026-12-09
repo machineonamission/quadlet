@@ -1,22 +1,19 @@
 [Container]
-# container stuff
 ContainerName=jabra
-Pod=smarthome.pod
 Image=ghcr.io/machineonamission/lva-jabra-speak-410:main
-# auto update
+
 AutoUpdate=registry
 Pull=newer
 
-# usb communication (hidapi needs write access to /dev/bus/usb; see DOCS.md udev rule)
-AddDevice=/dev/bus/usb
+Pod=smarthome.pod
 
+# usb communication (hidapi LEDs + buttons; the box needs the udev rule from
+# the repo DOCS.md — /dev/bus/usb must be writable by the container)
+AddDevice=/dev/bus/usb
 SecurityLabelDisable=true
 
-# LVA peripheral API (v1). Works with default 127.0.0.1 binding when the
-# container shares the network namespace with LVA; otherwise point this at the
-# LVA host (LVA then needs PERIPHERAL_HOST=0.0.0.0).
-Environment=LVA_WS_URL=ws://127.0.0.1:6055
-
+# volume is LVA's job (PR #726 --enable-volume-hardware-sync); the container
+# only needs the peripheral API on localhost, same pod/network as LVA.
 
 [Service]
 Restart=always

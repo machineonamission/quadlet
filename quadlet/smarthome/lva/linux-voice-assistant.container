@@ -62,6 +62,14 @@ Environment=PULSE_COOKIE="/app/configuration/tmp_pulse_cookie"
 Environment=LISTEN_DURING_WAKE_SOUND=1
 
 Environment=PERIPHERAL_HOST=0.0.0.0
+
+# PR #726 (--enable-volume-hardware-sync, needs the -pr:726 image): LVA's
+# volume IS the PipeWire sink volume of its output device, synced both ways.
+# This is what makes the Jabra's volume buttons (volume_up/volume_down over
+# the peripheral API) actually move the speaker, and HA/slider changes take
+# effect too. NOTE: do NOT add this to the rpi unit — it runs nightly, where
+# the flag doesn't exist yet and the unknown argument would crash-loop LVA.
+Environment=ENABLE_VOLUME_HARDWARE_SYNC=1
 # --------------------------------------------------
 #HealthCmd=timeout 1 bash -c 'cat < /dev/null > /dev/tcp/$${HOST:-"$$(hostname -I | awk "{print \$$1}")"}/$${PORT:-6053}'
 HealthCmd=ss -tulpn | grep :6053

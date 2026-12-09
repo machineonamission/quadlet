@@ -57,6 +57,8 @@ Environment=WAKE_WORD_DIR=wakewords/custom
 #Environment=AUDIO_INPUT_DEVICE="Echo Cancelled Mic"
 Environment=PULSE_COOKIE="/app/configuration/tmp_pulse_cookie"
 Environment=LISTEN_DURING_WAKE_SOUND=1
+
+Environment=PERIPHERAL_HOST=0.0.0.0
 # --------------------------------------------------
 #HealthCmd=timeout 1 bash -c 'cat < /dev/null > /dev/tcp/$${HOST:-"$$(hostname -I | awk "{print \$$1}")"}/$${PORT:-6053}'
 HealthCmd=ss -tulpn | grep :6053

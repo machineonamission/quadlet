@@ -16,7 +16,6 @@ SecurityLabelDisable=true
 GroupAdd=audio
 Environment=XDG_RUNTIME_DIR=/run/pipewire
 Environment=PULSE_SERVER=unix:/run/pipewire/pulse/native
-Environment=PERIPHERAL_HOST=0.0.0.0
 
 # volume
 Environment=VOLUME_CONTROL=pipewire

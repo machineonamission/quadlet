@@ -4,7 +4,7 @@ Description=Linux Voice Assistant
 [Container]
 Pod=smarthome.pod
 ContainerName=linux-voice-assistant
-Image=ghcr.io/ohf-voice/linux-voice-assistant-pr:736
+Image=ghcr.io/ohf-voice/linux-voice-assistant-pr:726
 # Image=ghcr.io/ohf-voice/linux-voice-assistant:nightly
 Environment=VOLUME_CONTROLLER=pipewire
 Environment=SENDSPIN_URL=ws://192.168.0.2:8927/sendspin

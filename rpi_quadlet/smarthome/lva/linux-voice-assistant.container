@@ -6,7 +6,7 @@ Ulimit=rtprio=90:90
 Ulimit=memlock=-1:-1
 Pod=smarthome.pod
 ContainerName=linux-voice-assistant
-Image=ghcr.io/ohf-voice/linux-voice-assistant:nightly
+Image=ghcr.io/ohf-voice/linux-voice-assistant-pr:726
 #Image=ghcr.io/machineonamission/linux-voice-assistant:leds-and-buttons-events
 AutoUpdate=registry
 Pull=newer

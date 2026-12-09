@@ -2,7 +2,8 @@
 Description=Wakapi - self-hosted WakaTime-compatible coding time stats
 
 [Container]
-Pod=bots.pod
+# Not in bots.pod: podman only allows PublishPort on the pod's infra
+# container, and bots.pod declares none. Runs standalone like quadlet-sync.
 ContainerName=wakapi
 Image=ghcr.io/muety/wakapi:latest
 AutoUpdate=registry

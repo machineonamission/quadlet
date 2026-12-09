@@ -47,4 +47,8 @@ Environment=SENDSPIN_OUTPUT=pulse
 Environment=TZ=America/Chicago
 
 [Service]
+# Podman (unlike docker) fails on missing bind-mount sources, and /run is tmpfs:
+# create the shared control-socket dir before starting. Idempotent; in both the
+# player and LVA units so whichever starts first makes it.
+ExecStartPre=/usr/bin/mkdir -p /run/sendspin-cli/socket
 Restart=always

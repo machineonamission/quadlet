@@ -74,6 +74,10 @@ HealthStartupInterval=3s
 HealthOnFailure="kill"
 #Exec=--list-input-devices
 [Service]
+# Podman (unlike docker) fails on missing bind-mount sources, and /run is tmpfs:
+# create the shared control-socket dir before starting. Idempotent; in both the
+# player and LVA units so whichever starts first makes it.
+ExecStartPre=/usr/bin/mkdir -p /run/sendspin-cli/socket
 Restart=always
 #ExecStartPre=chown -R 1000:1000 /app/local /app/configuration
 ExecStartPre=-/usr/bin/bash -c 'shopt -s nullglob; for f in /srv/volumes/smarthome/lva/custom_wakewords/*.tflite; do m=$$(basename "$$f" .tflite); echo "{\\\"type\\\": \\\"openWakeWord\\\", \\\"wake_word\\\": \\\"$$m\\\", \\\"model\\\": \\\"$$m.tflite\\\"}" > "$$(dirname "$$f")/$$m.json"; done'

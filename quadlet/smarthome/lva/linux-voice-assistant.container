@@ -6,7 +6,7 @@ Pod=smarthome.pod
 ContainerName=linux-voice-assistant
 Image=ghcr.io/ohf-voice/linux-voice-assistant-pr:726
 # Image=ghcr.io/ohf-voice/linux-voice-assistant:nightly
-Environment=VOLUME_CONTROLLER=pipewire
+# Environment=VOLUME_CONTROLLER=pipewire
 Environment=SENDSPIN_URL=ws://192.168.0.2:8927/sendspin
 #Image=ghcr.io/machineonamission/linux-voice-assistant:leds-and-buttons-events
 AutoUpdate=registry
@@ -25,8 +25,8 @@ Volume=/etc/localtime:/etc/localtime:ro
 # HA 2026.12 multiplies satellite audio by audio_settings.volume_multiplier, which LVA
 # never sends (-> protobuf 0.0 -> silence -> STT "Ahora."). This shim makes LVA send 1.0.
 # quadlet-sync flattens the repo, so the file lands at /etc/containers/systemd/.
-Volume=/etc/containers/systemd/lva_sitecustomize.py:/app/patches/sitecustomize.py:ro
-Environment=PYTHONPATH=/app/patches
+# Volume=/etc/containers/systemd/lva_sitecustomize.py:/app/patches/sitecustomize.py:ro
+# Environment=PYTHONPATH=/app/patches
 #Volume=/etc/timezone:/etc/timezone:ro
 Volume=/run/pipewire:/run/pipewire:ro
 

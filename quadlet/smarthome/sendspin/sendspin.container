@@ -17,7 +17,6 @@ Image=ghcr.io/music-assistant/local-audio-addon:latest
 AutoUpdate=registry
 Pull=newer
 Label=com.centurylinklabs.watchtower.enable=true
-Network=host
 PodmanArgs=--security-opt apparmor=unconfined
 SeccompProfile=unconfined
 

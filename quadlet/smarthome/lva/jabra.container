@@ -1,6 +1,7 @@
 [Container]
 # container stuff
 ContainerName=jabra
+Pod=smarthome.pod
 Image=ghcr.io/machineonamission/lva-jabra-speak-410:main
 # auto update
 AutoUpdate=registry

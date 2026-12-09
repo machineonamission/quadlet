@@ -17,3 +17,4 @@ IOWeight=10000
 Nice=-19
 MemoryLow=128M
 OOMScoreAdjust=-900
+Restart=always

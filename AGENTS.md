@@ -35,7 +35,19 @@ Podman quadlet definitions for the always-on Fedora server and the kitchen Raspb
   Querylog interval 1d = max-performance setting (~25MB log; the 90d it once had = multi-GB JSON
   rewrites = DNS stalls; v1.0.2 has no sqlite option, JSON is all it gets). cache_ttl_min is a bare
   int of seconds — a `30s` string
-  makes AGH refuse to boot. ghcr auth lives in `/etc/containers/auth.json`.
+  makes AGH refuse to boot.
+- **ghcr auth (host config, NOT in this repo)**: PAT lives in `/etc/containers/auth.json`
+  (machineonamission). Podman 6 does NOT read that path by default (search path is only
+  `$XDG_RUNTIME_DIR/containers/auth.json`, `~/.config/containers/auth.json`, `~/.docker/*`),
+  and `[engine] authfile` in containers.conf was REMOVED in 6.x ("Failed to decode the keys").
+  What works: `/etc/tmpfiles.d/podman-auth.conf` symlinks `/run/containers/0/auth.json ->
+  /etc/containers/auth.json` (rootful podman's first search path; parent dirs auto-created).
+  Plus drop-in `/etc/systemd/system/podman-auto-update.service.d/10-ghcr-auth.conf` sets
+  `REGISTRY_AUTH_FILE=/etc/containers/auth.json` explicitly. Without this, private packages
+  (`machineonamission/smutdownloader`, `cymkeight/gockai`) fail with "unable to retrieve auth
+  token: invalid username/password"; public packages mask the breakage. Old placeholder file
+  `/etc/containers/ghcr-auth.json` (junk `YOUR_GITHUB_USERNAME` token) deleted 2026-12-14,
+  backup at `/root/ghcr-auth.json.bak-2026-12-14`.
 - **LVA sitecustomize shim** (`*/smarthome/lva/lva_sitecustomize.py`, mounted as
   `/app/patches/sitecustomize.py` with `PYTHONPATH=/app/patches`, identical in both dirs).
   HA 2026.12 (core #190096) multiplies satellite audio by `audio_settings.volume_multiplier`.

@@ -5,7 +5,7 @@ After=melutils-build.service
 [Container]
 Pod=bots.pod
 ContainerName=melutils
-Image=ghcr.io/machineonamission/melutils:master
+Image=ghcr.io/machine-squared/melutils:master
 AutoUpdate=registry
 Pull=newer
 Volume=/srv/volumes/bot/melutils/config.py:/app/config.py:z

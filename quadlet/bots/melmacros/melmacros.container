@@ -1,0 +1,17 @@
+[Unit]
+Description=MelMacros - Discord text/media macro bot
+
+[Container]
+Pod=bots.pod
+ContainerName=melmacros
+Image=ghcr.io/machine-squared/melmacros:latest
+AutoUpdate=registry
+Pull=newer
+
+# Read by the bot from its working dir (/app). Contains the bot token;
+# point its database_url at sqlite:///app/data/melmacros.db
+Volume=/srv/volumes/bot/melmacros/config.toml:/app/config.toml:z
+Volume=melmacros.volume:/app/data:z
+
+[Service]
+Restart=always

@@ -4,7 +4,7 @@ Description=MelMacros - Discord text/media macro bot
 [Container]
 Pod=bots.pod
 ContainerName=melmacros
-Image=ghcr.io/machine-squared/melmacros:latest
+Image=ghcr.io/machineonamission/melmacros:latest
 AutoUpdate=registry
 Pull=newer
 
